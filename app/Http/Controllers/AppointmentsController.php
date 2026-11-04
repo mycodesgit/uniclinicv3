@@ -384,7 +384,7 @@ class AppointmentsController extends Controller
             : collect();
 
         $medicines = $medicineIds->isNotEmpty()
-            ? Medicine::whereIn('id', $medicineIds)->pluck('medicine', 'id')
+            ? Medicine::whereIn('id', $medicineIds)->pluck('name', 'id')
             : collect();
 
         $data = $visits->map(function ($visit) use ($emps, $complaints, $medicines) {
@@ -395,6 +395,21 @@ class AppointmentsController extends Controller
                 'treatment' => $visit->treatment,
                 'qty'       => $visit->qty,
                 'consultID' => $visit->consultID,
+
+                // Needed by the View / Edit Consultation modal
+                'typeofconsultation' => $visit->typeofconsultation,
+                'chief_complaint'    => $visit->chief_complaint,
+                'medservrendered'    => $visit->medservrendered,
+                'medicine'           => $visit->medicine,
+                'bp'                 => $visit->bp,
+                'pr'                 => $visit->pr,
+                'rr'                 => $visit->rr,
+                'spo'                => $visit->spo,
+                'btemp'              => $visit->btemp,
+                'lmp'                => $visit->lmp,
+                'pheight'            => $visit->pheight,
+                'pweight'            => $visit->pweight,
+                'certificate'        => $visit->certificate,
 
                 'lname'  => $emps->lname,
                 'fname'  => $emps->fname,
@@ -743,10 +758,11 @@ class AppointmentsController extends Controller
                                 // Log restoration transaction
                                 MedicineTransaction::create([
                                     'medicine_id'       => $medId,
-                                    'medicine_batch_id' => $batch->id,
-                                    'type'              => 'IN',
+                                    'batch_id'          => $batch->id,
+                                    'transaction_type'  => 'return',
                                     'quantity'          => $qtyToRestore,
-                                    'notes'             => 'Restored from deleted consultation ID: ' . $consultation->id,
+                                    'remarks'           => 'Restored from deleted consultation ID: ' . $consultation->id,
+                                    'created_by'        => Auth::id() ?? null,
                                 ]);
                             }
                         }
@@ -900,18 +916,27 @@ class AppointmentsController extends Controller
 
             return [
                 'id'                    => $visit->id,
+                'referralID'            => $visit->referralID,
                 'date'                  => $visit->date,
                 'time'                  => $visit->time,
+                'bp'                    => $visit->bp,
+                'pr'                    => $visit->pr,
+                'rr'                    => $visit->rr,
+                'spo'                   => $visit->spo,
+                'btemp'                 => $visit->btemp,
+                'lmp'                   => $visit->lmp,
+                'pheight'               => $visit->pheight,
+                'pweight'               => $visit->pweight,
                 'preferfrom'            => $visit->preferfrom,
                 'preferto'              => $visit->preferto,
                 'reasonrefer'           => $visit->reasonrefer,
                 'tentdiagnose'          => $visit->tentdiagnose,
                 'treatmentmedgiven'     => $visit->treatmentmedgiven,
 
-                'lname' => $student->lname,
-                'fname' => $student->fname,
-                'mname' => $student->mname,
-                'suffix'   => $student->suffix,
+                'lname' => $emps->lname,
+                'fname' => $emps->fname,
+                'mname' => $emps->mname,
+                'suffix'   => $emps->suffix,
 
 
             ];

@@ -265,9 +265,9 @@
                                                 <table id="consultationTable" class="table table-hover" style="width: 100%">
                                                     <thead class="">
                                                         <tr>
-                                                            <th>Patient</th>
                                                             <th>Date</th>
                                                             <th>Time</th>
+                                                            <th>Type of Cases</th>
                                                             <th>Chief Complaint</th>
                                                             <th>Treatment</th>
                                                             <th>Medicine</th>
@@ -434,9 +434,9 @@
                                                 <table id="referlisttab" class="table table-striped" style="width: 100%">
                                                     <thead class="">
                                                         <tr>
-                                                            <th>Patient</th>
                                                             <th>Date</th>
                                                             <th>Time</th>
+                                                            <th>Reason for Referral</th>
                                                             <th>Referred from</th>
                                                             <th>Referred to</th>
                                                             <th>Actions</th>

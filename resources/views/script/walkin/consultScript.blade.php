@@ -45,18 +45,9 @@
             lengthChange: true,
             searching: true,
             paging: true,
+            order: [], // keep the server's newest-first order
             // Inside your DataTables column definition
             "columns": [
-                {
-                    data: null,
-                    render: function(data, type, row) {
-                        var firstname = data.fname;
-                        var middleInitial = data.mname ? data.mname.substr(0, 1) + '.' : '';
-                        var ext = (data.ext && data.ext !== 'N/A') ? ' ' + data.ext : '';
-                        var lastNameWithExt = data.lname + ext;
-                        return firstname + ' ' + middleInitial + ' ' + lastNameWithExt;
-                    }
-                },
                 {
                     data: 'date',
                     render: function (data, type, row) {
@@ -67,6 +58,19 @@
                     data: 'time',
                     render: function(data, type, row) {
                         return (type === 'display' && data) ? moment(data, 'HH:mm').format('hh:mm A') : data;
+                    }
+                },
+                {
+                    data: 'typeofconsultation',
+                    render: function(data, type, row) {
+                        var caseTypes = {
+                            1: 'New Cases',
+                            2: 'Follow-up Cases',
+                            3: 'Emergency Cases',
+                            4: 'Teleconsultation',
+                            5: 'Walk-in Consultation'
+                        };
+                        return caseTypes[data] || 'N/A';
                     }
                 },
                 { data: 'complaintname' },
@@ -518,18 +522,8 @@
             lengthChange: true,
             searching: true,
             paging: true,
+            order: [], // keep the server's newest-first order
             "columns": [
-                {
-                    data: null,
-                    render: function(data, type, row) {
-                        var firstname = data.fname;
-                        var middleInitial = data.mname ? data.mname.substr(0, 1) + '.' : '';
-                        // Only display ext if it's not null, not 'N/A', and not empty
-                        var ext = (data.ext && data.ext !== 'N/A') ? ' ' + data.ext : '';
-                        var lastNameWithExt = data.lname + ext;
-                        return firstname + ' ' + middleInitial + ' ' + lastNameWithExt;
-                    }
-                },
                 {
                     data: 'date',
                     render: function(data, type, row) {
@@ -549,6 +543,11 @@
                         }
                         return data;
                     }
+                },
+                {
+                    data: 'reasonrefer',
+                    defaultContent: 'N/A',
+                    render: $.fn.dataTable.render.text()
                 },
                 {data: 'preferfrom'},
                 {data: 'preferto'},
