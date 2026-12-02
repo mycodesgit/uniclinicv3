@@ -175,6 +175,45 @@ class PatientsController extends Controller
         }
     }
 
+    public function updateguest(Request $request)
+    {
+        $validated = $request->validate([
+            'id' => 'required|integer',
+            'lname' => 'required|string|max:255',
+            'fname' => 'required|string|max:255',
+            'mname' => 'nullable|string|max:255',
+            'ext' => 'nullable|string|max:255',
+            'gender' => 'required|in:Male,Female',
+            'civil_status' => 'required|in:Single,Married,Widowed,Separated',
+            'patient_type' => 'required|in:Pakyaw,Guest,Civilian',
+            'address' => 'required|string|max:255',
+        ]);
+
+        // The mname column does not accept NULL
+        $validated['mname'] = $validated['mname'] ?? '';
+
+        $guest = GuestPatient::findOrFail($validated['id']);
+
+        $duplicate = GuestPatient::where('lname', $validated['lname'])
+            ->where('fname', $validated['fname'])
+            ->where('mname', $validated['mname'])
+            ->where('id', '!=', $guest->id)
+            ->exists();
+
+        if ($duplicate) {
+            return response()->json([
+                'error' => true,
+                'message' => 'Guest Patient already exists'
+            ], 409);
+        }
+
+        $guest->update($validated);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Guest Patient updated successfully'
+        ]);
+    }
 
     public function getPortalProvinces($region_id) 
     {

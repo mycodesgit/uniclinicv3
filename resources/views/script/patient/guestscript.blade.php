@@ -1,34 +1,4 @@
 <script>
-    window.addEventListener('DOMContentLoaded', () => {
-        const btn = document.getElementById('btn-guestpatient');
-
-        // Hide by default
-        btn.classList.add('d-none');
-
-        // Check active tab on load
-        const activeTab = document.querySelector('[data-bs-toggle="pill"].active');
-        if (activeTab && activeTab.getAttribute('data-bs-target') === '#pills-three') {
-            btn.classList.remove('d-none');
-        }
-    });
-
-    document.querySelectorAll('[data-bs-toggle="pill"]').forEach(tab => {
-        tab.addEventListener('shown.bs.tab', function (e) {
-            const btn = document.getElementById('btn-guestpatient');
-
-            // Hide first
-            btn.classList.add('d-none');
-
-            // Show only for Guest tab
-            if (e.target.getAttribute('data-bs-target') === '#pills-three') {
-                btn.classList.remove('d-none');
-            }
-        });
-    });
-</script>
-
-
-<script>
     toastr.options = {
         "closeButton": true,
         "progressBar": true,
@@ -115,7 +85,7 @@
                             var dropdown = '<div class="btn-group" role="group">' +
                                 '<button type="button" class="btn btn-success btn-sm dropdown-toggle text-light" data-bs-toggle="dropdown" aria-expanded="false"></button>' +
                                 '<ul class="dropdown-menu">' +
-                                '<a href="#" class="dropdown-item btn-mededit" data-id="' + row.id + '" data-category="' + row.category + '" data-medicine="' + row.medicine + '" data-qty="' + row.qty + '" data-measure="' + row.measure + '" data-lotno="' + row.lotno + '" data-expirydate="' + row.expirydate + '" data-refnoid="' + row.refnoid + '">' +
+                                '<a href="#" class="dropdown-item btn-guestedit">' +
                                 '<i class="fas fa-pen"></i> Edit' +
                                 '</a>' +
                                 '<button type="button" value="' + data + '" class="dropdown-item med-delete">' +
@@ -135,7 +105,43 @@
             }
         });
         $(document).on('guestAdded', function() {
-            dataTable.ajax.reload();
+            dataTable.ajax.reload(null, false);
+        });
+
+        $(document).on('click', '.btn-guestedit', function(e) {
+            e.preventDefault();
+            var guest = dataTable.row($(this).closest('tr')).data();
+
+            $('#editGuestId').val(guest.id);
+            $('#editGuestLname').val(guest.lname);
+            $('#editGuestFname').val(guest.fname);
+            $('#editGuestMname').val(guest.mname);
+            $('#editGuestExt').val(guest.ext || '');
+            $('#editGuestGender').val(guest.gender);
+            $('#editGuestCivilStatus').val(guest.civil_status);
+            $('#editGuestPatientType').val(guest.patient_type);
+            $('#editGuestAddress').val(guest.address);
+
+            $('#editGuestPatientModal').modal('show');
+        });
+
+        $('#editGuestPatientForm').submit(function(event) {
+            event.preventDefault();
+
+            $.ajax({
+                url: "{{ route('patients.guest.update') }}",
+                type: "POST",
+                data: $(this).serialize(),
+                success: function(response) {
+                    toastr.success(response.message);
+                    $('#editGuestPatientModal').modal('hide');
+                    $(document).trigger('guestAdded');
+                },
+                error: function(xhr) {
+                    var message = xhr.responseJSON && xhr.responseJSON.message;
+                    toastr.error(message || 'An error occurred');
+                }
+            });
         });
     });
 </script>

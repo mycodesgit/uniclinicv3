@@ -58,6 +58,7 @@ Route::group(['middleware'=>['login_auth']],function(){
         Route::get('/guest',[PatientsController::class,'showguest'])->name('patients.showguest');
         Route::get('/guest/search',[PatientsController::class,'searchguest'])->name('patients.guest.search');
         Route::post('/guest/add',[PatientsController::class,'create'])->name('patients.create');
+        Route::post('/guest/update',[PatientsController::class,'updateguest'])->name('patients.guest.update');
 
         Route::get('/employee/search', [PatientEmpController::class, 'search'])->name('patients.employee.search');
         Route::get('/employee/details/{id}',[PatientEmpController::class,'showempdetails'])->name('patients.employee.empdetails');
