@@ -260,6 +260,7 @@
                                     <th>Lot No.</th>
                                     <th>Received</th>
                                     <th>Remaining</th>
+                                    <th>Date Received</th>
                                     <th>Exp.Date</th>
                                     <th>Ref/Invoice</th>
                                     <th>Status</th>

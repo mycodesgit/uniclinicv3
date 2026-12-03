@@ -182,7 +182,7 @@
             tbody.empty();
 
             if (batches.length === 0) {
-                tbody.append('<tr><td colspan="7" class="text-center text-muted">No stock batches found.</td></tr>');
+                tbody.append('<tr><td colspan="8" class="text-center text-muted">No stock batches found.</td></tr>');
                 return;
             }
 
@@ -196,6 +196,7 @@
                         <td><strong>${batch.lotbatch_number}</strong></td>
                         <td>${batch.quantity_received}</td>
                         <td><span class="fw-bold">${batch.quantity_remaining}</span></td>
+                        <td>${batch.received_date ? moment(batch.received_date).format('MMMM D, YYYY') : '—'}</td>
                         <td>${moment(batch.expiration_date).format('MMMM D, YYYY')}</td>
                         <td>${batch.refnoid || '—'}</td>
                         <td>${statusBadge}</td>
@@ -236,6 +237,7 @@
                                 </div>
                                 <hr class="my-2">
                                 <p class="card-text fs-14 mb-1"><strong>Remaining:</strong> ${batch.quantity_remaining} / ${batch.quantity_received}</p>
+                                <p class="card-text fs-14 mb-1"><strong>Date Received:</strong> ${batch.received_date ? moment(batch.received_date).format('MMM D, YYYY') : '—'}</p>
                                 <p class="card-text fs-14 mb-1"><strong>Expiry:</strong> ${moment(batch.expiration_date).format('MMM D, YYYY')}</p>
                                 <p class="card-text fs-14 mb-0"><strong>Ref / Invoice:</strong> ${batch.refnoid || '—'}</p>
                             </div>
