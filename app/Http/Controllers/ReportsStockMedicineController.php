@@ -76,7 +76,7 @@ class ReportsStockMedicineController extends Controller
         // Map batches to ledger entries (Receipts)
         $receipts = $medicine->batches->map(function ($batch) {
             return [
-                'date'      => $batch->received_date ? \Carbon\Carbon::parse($batch->received_date) : $batch->created_at,
+                'date'      => $batch->received_date ?? $batch->created_at,
                 'reference' => $batch->refnoid ?? 'DELIVERY',
                 'receipt'   => $batch->quantity_received,
                 'issue'     => null,

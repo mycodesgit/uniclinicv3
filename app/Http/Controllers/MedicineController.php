@@ -121,6 +121,7 @@ class MedicineController extends Controller
             'lotbatch_number'   => 'required|string|max:100',
             'quantity_received' => 'required|integer|min:1',
             'expiration_date'   => 'required|date',
+            'received_date'     => 'required|date|before_or_equal:today',
             'refnoid'           => 'nullable|string|max:100',
         ]);
 
@@ -134,6 +135,7 @@ class MedicineController extends Controller
                 'quantity_received'  => $qty,
                 'quantity_remaining' => $qty,
                 'expiration_date'    => $request->input('expiration_date'),
+                'received_date'      => $request->input('received_date'),
                 'refnoid'            => $request->input('refnoid'),
                 'description'        => $request->input('description'),
             ]);

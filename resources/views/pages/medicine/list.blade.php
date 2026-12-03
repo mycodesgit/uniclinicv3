@@ -149,6 +149,11 @@
                             </div>
 
                             <div class="col-md-6">
+                                <label class="form-label mb-1 fs-14 fw-medium">Date Received <span class="text-danger">*</span></label>
+                                <input type="date" name="received_date" class="form-control form-control-sm" value="{{ now()->toDateString() }}" max="{{ now()->toDateString() }}" required>
+                            </div>
+
+                            <div class="col-md-12">
                                 <label class="form-label mb-1 fs-14 fw-medium">Reference ID / Invoice</label>
                                 <input type="text" name="refnoid" class="form-control form-control-sm text-uppercase" placeholder="e.g., REF-2026-001">
                             </div>

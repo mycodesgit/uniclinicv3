@@ -153,9 +153,8 @@ class ReportsMedicineController extends Controller
             $monthBatches = [];
 
             foreach ($med->batches as $batch) {
-                $receivedAt = $batch->received_date
-                    ? Carbon::parse($batch->received_date)->startOfDay()
-                    : ($batch->created_at ? Carbon::parse($batch->created_at)->startOfDay() : null);
+                $deliveredOn = $batch->received_date ?? $batch->created_at;
+                $receivedAt = $deliveredOn ? Carbon::parse($deliveredOn)->startOfDay() : null;
 
                 if ($receivedAt === null) {
                     continue;
