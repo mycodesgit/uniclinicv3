@@ -952,8 +952,8 @@ class AppointmentsController extends Controller
                 'preferfrom' => 'required',
                 'preferto' => 'required',
                 'reasonrefer' => 'required',
-                'tentdiagnose' => 'required',
-                'treatmentmedgiven' => 'required',
+                'tentdiagnose' => 'nullable|string',
+                'treatmentmedgiven' => 'nullable|string',
             ]);
 
             try {
