@@ -330,3 +330,8 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+    <script src="@assetv('js/med/medScript.js')"></script>
+    <script src="@assetv('js/validations/medicinevalidation.js')"></script>
+@endpush

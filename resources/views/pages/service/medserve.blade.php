@@ -111,3 +111,7 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+    <script src="@assetv('js/servrender/medservrenderjs.js')"></script>
+@endpush

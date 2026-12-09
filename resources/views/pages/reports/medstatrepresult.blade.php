@@ -144,6 +144,9 @@
         </div>
     </div>
 
+@endsection
+
+@push('scripts')
     <script>
         function handlePeriodChange(type) {
             // Hide all wrappers and disable all inputs
@@ -176,11 +179,12 @@
         }
 
         // Trigger initial setup on page load if old inputs exist
-        document.addEventListener('DOMContentLoaded', function() {
+        onPageReady(function() {
             const selectedType = document.getElementById('reporting_period').value;
             if (selectedType) {
                 handlePeriodChange(selectedType);
             }
         });
     </script>
-@endsection
+    <script src="@assetv('js/validations/reportsmedstatisticvalidation.js')"></script>
+@endpush

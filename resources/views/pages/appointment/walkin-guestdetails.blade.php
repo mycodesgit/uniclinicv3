@@ -1063,6 +1063,12 @@
         </div>
     </div>
 
+@endsection
+
+@push('scripts')
+    <script>
+        window.PageData = { walkinId: @js($patientID) };
+    </script>
     <script>
         var walkinconsultUpdateRoute = "{{ route('appointment.walkinconsult.update', ['id' => ':id']) }}";
         var walkinconsultDeleteRoute = "{{ route('appointment.walkinconsult.delete', ['id' => ':id']) }}";
@@ -1070,4 +1076,5 @@
         var walkinreferralUpdateRoute = "{{ route('appointment.walkinreferral.update', ['id' => ':id']) }}";
         var walkinreferralDeleteRoute = "{{ route('appointment.walkinreferral.delete', ['id' => ':id']) }}";
     </script>
-@endsection
+    <script src="@assetv('js/walkin/consultGuestScript.js')"></script>
+@endpush

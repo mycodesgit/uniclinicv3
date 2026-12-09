@@ -105,3 +105,7 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+    <script src="@assetv('js/accidnts/injuryjs.js')"></script>
+@endpush

@@ -309,6 +309,9 @@
         </div>
     </div>
 
+@endsection
+
+@push('scripts')
     <script>
         var allresultRoute = "{{ route('admission.show') }}";
         var updateMDHUdocsRoute = "{{ route('admission.updateMDHUdocs',  ['id' => ':id']) }}";
@@ -317,4 +320,5 @@
         var isCampus = '{{ Auth::guard('web')->user()->campus }}';
         var requestedCampus = '{{ request('campus') }}'
     </script>
-@endsection
+    <script src="@assetv('js/admssion/confirmjs.js')"></script>
+@endpush

@@ -64,3 +64,8 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+    <script src="@assetv('js/reprts/medstockpopulatejs.js')"></script>
+    <script src="@assetv('js/validations/reportsmedstockvalidation.js')"></script>
+@endpush

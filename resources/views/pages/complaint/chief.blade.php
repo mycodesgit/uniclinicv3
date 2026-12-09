@@ -266,9 +266,14 @@
         </div>
     </div>
 
+@endsection
+
+@push('scripts')
     <script>
         var categoryReadRoute   = "{{ route('category.show') }}";
         var categoryCreateRoute = "{{ route('category.create') }}";
         var categoryUpdateRoute = "{{ route('category.update', ['id' => ':id']) }}";
     </script>
-@endsection
+    <script src="@assetv('js/complaint/chiefcomplaintjs.js')"></script>
+    <script src="@assetv('js/complaint/categoryjs.js')"></script>
+@endpush

@@ -93,7 +93,9 @@
         </div>
     </div>
     <!-- End Content -->
+@endsection
 
+@push('scripts')
     <script>
         document.getElementById('selectcategory').addEventListener('change', function () {
             const monthly = document.getElementById('monthlyInput');
@@ -111,5 +113,5 @@
             }
         });
     </script>
-
-@endsection
+    <script src="@assetv('js/validations/reportsvalidation.js')"></script>
+@endpush

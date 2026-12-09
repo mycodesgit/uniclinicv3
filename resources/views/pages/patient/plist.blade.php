@@ -429,7 +429,12 @@
         </div>
     </div>
 
+@endsection
+
+@push('scripts')
     <script>
         var studentsReadRoute = "{{ route('patients.show') }}";
     </script>
-@endsection
+    <script src="@assetv('js/patient/guestscript.js')"></script>
+    <script src="@assetv('js/validations/patientsvalidation.js')"></script>
+@endpush

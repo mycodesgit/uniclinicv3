@@ -123,6 +123,18 @@
             </div>
         </div>
     </div>
-    <!-- Chart.js Script -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 @endsection
+
+@push('scripts')
+    <script>
+        var collegeCountsdaily = @json($collegeCountsdaily);
+        var collegeAcronymsdaily = @json($collegeAcronymsdaily);
+        var collegeCountsmonth = @json($collegeCountsmonth);
+        var collegeAcronymsmonth = @json($collegeAcronymsmonth);
+        window.PageData = {
+            chartData: @js($chartData ?? array_fill(0, 12, 0)),
+            categoryMonthlyDatasets: @js($categoryMonthlyDatasets ?? []),
+        };
+    </script>
+    <script src="@assetv('js/dash/dashScript.js')"></script>
+@endpush

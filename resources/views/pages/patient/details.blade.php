@@ -1254,3 +1254,11 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+    <script>
+        window.PageData = { walkinId: @js(request()->route('adid')) };
+    </script>
+    <script src="@assetv('js/patient/studentscript.js')"></script>
+    <script src="@assetv('js/patient/patientaddressscript.js')"></script>
+@endpush

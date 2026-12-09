@@ -58,7 +58,10 @@
         </div>
     </div>
 
+@endsection
+
+@push('scripts')
     <script>
         var studentsReadRoute = "{{ route('patients.show') }}";
     </script>
-@endsection
+@endpush

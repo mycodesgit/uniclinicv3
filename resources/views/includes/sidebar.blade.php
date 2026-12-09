@@ -1,20 +1,7 @@
+{{-- $activeNav comes from layouts/app.blade.php. The sidebar is persisted across
+     wire:navigate, so js/core/navigate.js re-highlights it from <body data-active-nav>. --}}
 @php
-    $current_route=request()->route()->getName();
-
-    $medicineActive = in_array($current_route, ['medicine.index']) ? 'active' : '';
-    $complaintActive = in_array($current_route, ['complaint.index']) ? 'active' : '';
-    $medserviceActive = in_array($current_route, ['medservices.index']) ? 'active' : '';
-
-    $preenrolmentActive = in_array($current_route, ['admission.index', 'admission.store']) ? 'active' : '';
-
-    $walkInActive = in_array($current_route, ['appointment.walkin', 'appointment.walkin.details', 'appointment.walkin.empdetails']) ? 'active' : '';
-    $onlineActive = in_array($current_route, ['appointment.online']) ? 'active' : '';
-
-    $reportsActive = in_array($current_route, ['reports.medical.statistic', 'reports.medical.statistic.store']) ? 'active' : '';
-    $reportsMedicineActive = in_array($current_route, ['reports.medicine', 'reports.medicine.store']) ? 'active' : '';
-    $reportsStockMedicineActive = in_array($current_route, ['reports.stockmedicine', 'reports.stockmedicine.store']) ? 'active' : '';
-
-    $usersActive = in_array($current_route, ['users.list']) ? 'active' : '';
+    $activeNav = $activeNav ?? '';
 @endphp
 
 <ul class="nav flex-column">
@@ -22,27 +9,27 @@
         <small class="nav-text text-muted">Main</small>
     </li>
     <li>
-        <a class="nav-link {{$current_route=='dashboard.index'?'active':''}}" href="{{ route('dashboard.index') }}">
+        <a class="nav-link {{ $activeNav === 'dashboard' ? 'active' : '' }}" data-nav="dashboard" href="{{ route('dashboard.index') }}" wire:navigate>
             <i class="ti ti-layout-grid"></i><span class="nav-text">Dashboard</span>
         </a>
     </li>
     <li>
-        <a class="nav-link {{ request()->is('patient/*') ? 'active' : '' }}" href="{{ route('patients.students') }}">
+        <a class="nav-link {{ $activeNav === 'patients' ? 'active' : '' }}" data-nav="patients" href="{{ route('patients.students') }}" wire:navigate>
             <i class="ti ti-users"></i><span class="nav-text">Patients</span>
         </a>
     </li>
     <li>
-        <a class="nav-link {{ $medicineActive }}" href="{{ route('medicine.index') }}">
+        <a class="nav-link {{ $activeNav === 'medicine' ? 'active' : '' }}" data-nav="medicine" href="{{ route('medicine.index') }}" wire:navigate>
             <i class="ti ti-pills"></i><span class="nav-text">Medicines</span>
         </a>
     </li>
     <li>
-        <a class="nav-link {{ $complaintActive }}" href="{{ route('complaint.index') }}">
+        <a class="nav-link {{ $activeNav === 'complaint' ? 'active' : '' }}" data-nav="complaint" href="{{ route('complaint.index') }}" wire:navigate>
             <i class="ti ti-details"></i><span class="nav-text">Chief Complaints</span>
         </a>
     </li>
     <li>
-        <a class="nav-link {{ $medserviceActive }}" href="{{ route('medservices.index') }}">
+        <a class="nav-link {{ $activeNav === 'medservices' ? 'active' : '' }}" data-nav="medservices" href="{{ route('medservices.index') }}" wire:navigate>
             <i class="ti ti-server"></i><span class="nav-text">Medical Services</span>
         </a>
     </li>
@@ -51,7 +38,7 @@
         <small class="nav-text text-muted">Admission</small>
     </li>
     <li>
-        <a class="nav-link {{ $preenrolmentActive }}" href="{{ route('admission.index') }}">
+        <a class="nav-link {{ $activeNav === 'admission' ? 'active' : '' }}" data-nav="admission" href="{{ route('admission.index') }}" wire:navigate>
             <i class="ti ti-users-group"></i><span class="nav-text">Pre-enrollment</span>
         </a>
     </li>
@@ -59,7 +46,7 @@
         <small class="nav-text text-muted">Appointments</small>
     </li>
     <li>
-        <a class="nav-link {{ $walkInActive }}" href="{{ route('appointment.walkin') }}">
+        <a class="nav-link {{ $activeNav === 'walkin' ? 'active' : '' }}" data-nav="walkin" href="{{ route('appointment.walkin') }}" wire:navigate>
             <i class="ti ti-calendar-check"></i><span class="nav-text">Consultations</span>
         </a>
     </li>
@@ -73,17 +60,17 @@
         <small class="nav-text text-muted">Reports</small>
     </li>
     <li>
-        <a class="nav-link {{ $reportsActive }}" href="{{ route('reports.medical.statistic') }}">
+        <a class="nav-link {{ $activeNav === 'reports-medstat' ? 'active' : '' }}" data-nav="reports-medstat" href="{{ route('reports.medical.statistic') }}" wire:navigate>
             <i class="ti ti-file-type-pdf"></i><span class="nav-text">Medical Statistics</span>
         </a>
     </li>
     <li>
-        <a class="nav-link {{ $reportsMedicineActive }}" href="{{ route('reports.medicine') }}">
+        <a class="nav-link {{ $activeNav === 'reports-medicine' ? 'active' : '' }}" data-nav="reports-medicine" href="{{ route('reports.medicine') }}" wire:navigate>
             <i class="ti ti-file-type-pdf"></i><span class="nav-text">Medicines Report</span>
         </a>
     </li>
     <li>
-        <a class="nav-link {{ $reportsStockMedicineActive }}" href="{{ route('reports.stockmedicine') }}">
+        <a class="nav-link {{ $activeNav === 'reports-stock' ? 'active' : '' }}" data-nav="reports-stock" href="{{ route('reports.stockmedicine') }}" wire:navigate>
             <i class="ti ti-file-type-pdf"></i><span class="nav-text">Medicines Stock Report</span>
         </a>
     </li>
@@ -93,7 +80,7 @@
             <small class="nav-text text-muted">User Management</small>
         </li>
         <li>
-            <a class="nav-link {{ $usersActive }}" href="{{ route('users.list') }}">
+            <a class="nav-link {{ $activeNav === 'users' ? 'active' : '' }}" data-nav="users" href="{{ route('users.list') }}" wire:navigate>
                 <i class="ti ti-users"></i><span class="nav-text">Users</span>
             </a>
         </li>

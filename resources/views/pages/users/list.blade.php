@@ -361,3 +361,7 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+    <script src="@assetv('js/userl/usersscript.js')"></script>
+@endpush
