@@ -23,13 +23,13 @@
                     </div>
                     <div class="card-body">
                         <form id="logbookFilterForm" class="row g-2 align-items-end mb-2">
-                            <div class="col-md-2">
+                            <div class="col-md-3">
                                 <label class="form-label mb-1 text-dark fs-13 fw-medium">Patient Type</label>
                                 <select class="form-control form-select-sm" name="ptype">
                                     <option value="">All</option>
-                                    <option value="student">Students</option>
-                                    <option value="employee">Faculty / Employees</option>
-                                    <option value="guest">Guests</option>
+                                    @foreach (\App\Http\Controllers\LogbookController::PATIENT_TYPES as $value => $label)
+                                        <option value="{{ $value }}">{{ $label }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="col-md-2">
@@ -48,7 +48,7 @@
                                 <label class="form-label mb-1 text-dark fs-13 fw-medium">Date To</label>
                                 <input type="date" class="form-control form-control-sm" name="date_to">
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-3">
                                 <button type="submit" class="btn btn-success btn-sm text-light">
                                     <i class="ti ti-filter"></i> Filter
                                 </button>

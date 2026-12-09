@@ -9,10 +9,13 @@ $(document).ready(function () {
         5: 'Walk-in Consultation'
     };
 
+    // Keyed by pcat (see LogbookController::PATIENT_TYPES)
     var patientTypes = {
-        student:  { label: 'Student',  cls: 'bg-primary' },
-        employee: { label: 'Employee', cls: 'bg-info' },
-        guest:    { label: 'Guest',    cls: 'bg-secondary' }
+        1: { label: 'Students',                        cls: 'bg-primary text-light' },
+        2: { label: 'Faculty',                         cls: 'bg-success text-light' },
+        3: { label: 'Administrative Personnel',        cls: 'bg-info text-light' },
+        4: { label: 'Contractual/Job Order Personnel', cls: 'bg-warning text-dark' },
+        5: { label: 'Visitors',                        cls: 'bg-secondary text-light' }
     };
 
     function logbookUrl() {
@@ -41,7 +44,7 @@ $(document).ready(function () {
                         return 'N/A';
                     }
                     return type === 'display'
-                        ? '<span class="badge ' + pt.cls + ' text-light">' + pt.label + '</span>'
+                        ? '<span class="badge ' + pt.cls + '">' + pt.label + '</span>'
                         : pt.label;
                 }
             },

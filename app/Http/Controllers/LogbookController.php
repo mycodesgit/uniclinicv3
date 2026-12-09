@@ -13,6 +13,15 @@ use PDF;
 
 class LogbookController extends Controller
 {
+    /** Patient category (pcat) stored on each consultation / referral. */
+    public const PATIENT_TYPES = [
+        1 => 'Students',
+        2 => 'Faculty',
+        3 => 'Administrative Personnel',
+        4 => 'Contractual/Job Order Personnel',
+        5 => 'Visitors',
+    ];
+
     public function index()
     {
         return view('pages.logbook.logbook');
@@ -22,7 +31,7 @@ class LogbookController extends Controller
      * Every consultation and referral of every patient (students, employees, guests),
      * newest first, as one DataTables source.
      *
-     * Optional filters: ptype (student|employee|guest), rtype (consultation|referral),
+     * Optional filters: ptype (pcat 1-5, see PATIENT_TYPES), rtype (consultation|referral),
      * date_from, date_to (Y-m-d).
      */
     public function show(Request $request)
@@ -39,7 +48,8 @@ class LogbookController extends Controller
         $rows = $this->buildRows($request);
 
         $pdf = PDF::loadView('pages.logbook.pdf.logbookpdf', [
-            'rows'        => $rows,
+            'rows'         => $rows,
+            'patientTypes' => self::PATIENT_TYPES,
             'headerImage' => $this->imageDataUri('uilibs/images/allformheader/header-mdhu.png'),
             'footerImage' => $this->imageDataUri('uilibs/images/allformheader/footer.png'),
             'filters'     => [
@@ -146,7 +156,7 @@ class LogbookController extends Controller
         }
 
         if ($ptype) {
-            $rows = $rows->where('patient_type', $ptype);
+            $rows = $rows->where('patient_type', (int) $ptype);
         }
 
         return $rows->sort(function ($a, $b) {
@@ -206,24 +216,40 @@ class LogbookController extends Controller
         return compact('students', 'guests', 'employees');
     }
 
+    /**
+     * Name from the right source, and the patient type from the record's pcat.
+     * Old records without a valid pcat fall back to Students / Visitors when the
+     * source tells us; employees without one stay unknown (null).
+     */
     private function patientFor($record, array $names): array
+    {
+        $patient = $this->lookupPatient($record, $names);
+        $pcat = (int) $record->pcat;
+
+        return [
+            'name' => $patient['name'],
+            'type' => isset(self::PATIENT_TYPES[$pcat]) ? $pcat : $patient['fallback'],
+        ];
+    }
+
+    private function lookupPatient($record, array $names): array
     {
         if (!empty($record->stid)) {
             return [
                 'name' => $this->formatName($names['students'][$record->stid] ?? null),
-                'type' => 'student',
+                'fallback' => 1,
             ];
         }
 
         $key = $record->stdntID;
 
         if ($key !== null && isset($names['guests'][$key])) {
-            return ['name' => $this->formatName($names['guests'][$key]), 'type' => 'guest'];
+            return ['name' => $this->formatName($names['guests'][$key]), 'fallback' => 5];
         }
 
         return [
             'name' => $this->formatName($key !== null ? ($names['employees'][$key] ?? null) : null),
-            'type' => 'employee',
+            'fallback' => null,
         ];
     }
 

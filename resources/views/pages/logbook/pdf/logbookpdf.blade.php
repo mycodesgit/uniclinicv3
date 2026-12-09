@@ -6,7 +6,6 @@
         4 => 'Teleconsultation',
         5 => 'Walk-in Consultation',
     ];
-    $patientTypes = ['student' => 'Student', 'employee' => 'Employee', 'guest' => 'Guest'];
     $recordTypes  = ['consultation' => 'Consultations', 'referral' => 'Referrals'];
 
     $fmtDate = fn ($d) => $d ? \Carbon\Carbon::parse($d)->format('M d, Y') : '';
@@ -74,7 +73,7 @@
     <div class="title">PATIENT LOGBOOK</div>
     <div class="subtitle">
         {{ $period }}
-        &nbsp;|&nbsp; Patients: {{ $patientTypes[$filters['ptype']] ?? 'All' }}
+        &nbsp;|&nbsp; Patients: {{ $patientTypes[(int) $filters['ptype']] ?? 'All' }}
         &nbsp;|&nbsp; Records: {{ $recordTypes[$filters['rtype']] ?? 'Consultations and Referrals' }}
         &nbsp;|&nbsp; Total: {{ $rows->count() }}
     </div>
@@ -99,7 +98,7 @@
                 <tr>
                     <td class="center">{{ $i + 1 }}</td>
                     <td>{{ $row['name'] }}</td>
-                    <td class="center">{{ $patientTypes[$row['patient_type']] ?? 'N/A' }}</td>
+                    <td class="center">{{ $patientTypes[$row['patient_type'] ?? 0] ?? 'N/A' }}</td>
                     <td class="nowrap">{{ $fmtDate($row['date']) }}</td>
                     <td class="nowrap">{{ $fmtTime($row['time']) }}</td>
                     <td>
