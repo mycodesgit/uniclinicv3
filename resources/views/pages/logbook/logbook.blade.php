@@ -1,0 +1,85 @@
+@extends('layouts.app')
+
+@section('body')
+    <div class="row">
+        <div class="col-12">
+            <div class="mb-6">
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                    <div>
+                        <h1 class="h4 fw-bold mb-1" style="letter-spacing: -0.02em;">Logbook</h1>
+                        <p class="text-muted small mb-0">Consultations and referrals of all patients, newest first</p>
+                    </div>
+                </div>
+
+                <div class="card card-animate">
+                    <div class="card-header pt-3">
+                        <h6 class="card-title">
+                            <i class="ti ti-notebook"></i> Patient Logbook
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <form id="logbookFilterForm" class="row g-2 align-items-end mb-2">
+                            <div class="col-md-2">
+                                <label class="form-label mb-1 text-dark fs-13 fw-medium">Patient Type</label>
+                                <select class="form-control form-select-sm" name="ptype">
+                                    <option value="">All</option>
+                                    <option value="student">Students</option>
+                                    <option value="employee">Faculty / Employees</option>
+                                    <option value="guest">Guests</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label mb-1 text-dark fs-13 fw-medium">Record</label>
+                                <select class="form-control form-select-sm" name="rtype">
+                                    <option value="">All</option>
+                                    <option value="consultation">Consultations</option>
+                                    <option value="referral">Referrals</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label mb-1 text-dark fs-13 fw-medium">Date From</label>
+                                <input type="date" class="form-control form-control-sm" name="date_from">
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label mb-1 text-dark fs-13 fw-medium">Date To</label>
+                                <input type="date" class="form-control form-control-sm" name="date_to">
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-success btn-sm text-light">
+                                    <i class="ti ti-filter"></i> Filter
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="logbookFilterReset">
+                                    Reset
+                                </button>
+                            </div>
+                        </form>
+                        <hr>
+                        <div class="table-responsive mt-2 p-2">
+                            <table id="logbookTable" class="table table-hover" style="width: 100%">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Patient Type</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Type of Cases</th>
+                                        <th>Chief Complaint</th>
+                                        <th>Treatment</th>
+                                        <th>Medicine</th>
+                                        <th>Quantity</th>
+                                    </tr>
+                                </thead>
+                                <tbody style="font-size: 10pt;"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@push('scripts')
+    <script src="@assetv('js/logbook/logbookScript.js')"></script>
+@endpush

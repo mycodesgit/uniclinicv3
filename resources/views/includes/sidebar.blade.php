@@ -50,6 +50,11 @@
             <i class="ti ti-calendar-check"></i><span class="nav-text">Consultations</span>
         </a>
     </li>
+    <li>
+        <a class="nav-link {{ $activeNav === 'logbook' ? 'active' : '' }}" data-nav="logbook" href="{{ route('logbook.index') }}" wire:navigate>
+            <i class="ti ti-notebook"></i><span class="nav-text">Logbook</span>
+        </a>
+    </li>
     {{-- <li>
         <a class="nav-link {{ $onlineActive }}" href="{{ route('appointment.online') }}">
             <i class="ti ti-calendar-check"></i><span class="nav-text">Online Consultations</span>

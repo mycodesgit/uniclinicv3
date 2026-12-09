@@ -16,6 +16,7 @@ use App\Http\Controllers\AccidentInjuryController;
 use App\Http\Controllers\AdConfirmApplicantController;
 
 use App\Http\Controllers\AppointmentsController;
+use App\Http\Controllers\LogbookController;
 use App\Http\Controllers\PDFreportController;
 use App\Http\Controllers\ReportsController;
 use App\Http\Controllers\ReportsMedicalStatisticController;
@@ -137,6 +138,11 @@ Route::group(['middleware'=>['login_auth']],function(){
         Route::post('/walkins/referral/delete/{id}', [AppointmentsController::class, 'walkinReferralDelete'])->name('appointment.walkinreferral.delete');
 
         Route::get('/online',[AppointmentsController::class,'onlineappoint'])->name('appointment.online');
+    });
+
+    Route::prefix('/logbook')->group(function () {
+        Route::get('/',[LogbookController::class,'index'])->name('logbook.index');
+        Route::get('/fetch',[LogbookController::class,'show'])->name('logbook.show');
     });
 
     Route::prefix('/generate')->group(function () {
