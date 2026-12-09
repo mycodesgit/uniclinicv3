@@ -13,10 +13,13 @@
                 </div>
 
                 <div class="card card-animate">
-                    <div class="card-header pt-3">
+                    <div class="card-header pt-3 d-flex justify-content-between align-items-center">
                         <h6 class="card-title">
                             <i class="ti ti-notebook"></i> Patient Logbook
                         </h6>
+                        <button type="button" class="btn btn-danger btn-sm text-light" id="logbookPdfBtn">
+                            <i class="ti ti-file-type-pdf me-1"></i> Preview PDF
+                        </button>
                     </div>
                     <div class="card-body">
                         <form id="logbookFilterForm" class="row g-2 align-items-end mb-2">
@@ -74,6 +77,26 @@
                             </table>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF preview -->
+    <div class="modal fade" id="logbookPdfModal" tabindex="-1" aria-labelledby="logbookPdfModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="logbookPdfModalLabel">
+                        <i class="ti ti-file-type-pdf"></i> Logbook PDF Preview
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0 position-relative">
+                    <div id="logbookPdfLoading" class="position-absolute top-50 start-50 translate-middle text-muted">
+                        <span class="spinner-border spinner-border-sm me-1"></span> Generating PDF...
+                    </div>
+                    <iframe id="logbookPdfIframe" src="about:blank" style="width: 100%; height: 75vh; border: 0;" title="Logbook PDF"></iframe>
                 </div>
             </div>
         </div>

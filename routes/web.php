@@ -143,6 +143,7 @@ Route::group(['middleware'=>['login_auth']],function(){
     Route::prefix('/logbook')->group(function () {
         Route::get('/',[LogbookController::class,'index'])->name('logbook.index');
         Route::get('/fetch',[LogbookController::class,'show'])->name('logbook.show');
+        Route::get('/pdf',[LogbookController::class,'pdf'])->name('logbook.pdf');
     });
 
     Route::prefix('/generate')->group(function () {

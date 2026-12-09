@@ -282,6 +282,7 @@
             getPortalCities:                @js(route('getPortalCities', '')),
             getPortalProvinces:             @js(route('getPortalProvinces', '')),
             getStockMedicines:              @js(route('getStockMedicines')),
+            logbookPdf:                     @js(route('logbook.pdf')),
             logbookShow:                    @js(route('logbook.show')),
             getmedicineRead:                @js(route('getmedicineRead')),
             getwalkinconsultWalkin:         @js(route('getwalkinconsult.walkin', ['adid' => '__ID__'])),

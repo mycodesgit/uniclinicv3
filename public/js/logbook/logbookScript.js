@@ -79,6 +79,23 @@ $(document).ready(function () {
         dataTable.ajax.url(logbookUrl()).load();
     });
 
+    // PDF preview uses the same filters as the table
+    $('#logbookPdfBtn').on('click', function () {
+        $('#logbookPdfLoading').show();
+        $('#logbookPdfIframe').attr('src', AppRoutes.logbookPdf + '?' + $('#logbookFilterForm').serialize());
+        $('#logbookPdfModal').modal('show');
+    });
+
+    $('#logbookPdfIframe').on('load', function () {
+        if (this.getAttribute('src') !== 'about:blank') {
+            $('#logbookPdfLoading').hide();
+        }
+    });
+
+    $('#logbookPdfModal').on('hidden.bs.modal', function () {
+        $('#logbookPdfIframe').attr('src', 'about:blank');
+    });
+
     $('#logbookFilterReset').on('click', function () {
         $('#logbookFilterForm')[0].reset();
         dataTable.ajax.url(logbookUrl()).load();
