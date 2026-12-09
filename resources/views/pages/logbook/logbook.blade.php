@@ -17,7 +17,7 @@
                         <h6 class="card-title">
                             <i class="ti ti-notebook"></i> Patient Logbook
                         </h6>
-                        <button type="button" class="btn btn-danger btn-sm text-light" id="logbookPdfBtn">
+                        <button type="button" class="btn btn-danger btn-sm text-light" id="logbookPdfBtn" disabled title="Search first to preview the PDF">
                             <i class="ti ti-file-type-pdf me-1"></i> Preview PDF
                         </button>
                     </div>
@@ -50,7 +50,7 @@
                             </div>
                             <div class="col-md-3">
                                 <button type="submit" class="btn btn-success btn-sm text-light">
-                                    <i class="ti ti-filter"></i> Filter
+                                    <i class="ti ti-search"></i> Search
                                 </button>
                                 <button type="button" class="btn btn-outline-secondary btn-sm" id="logbookFilterReset">
                                     Reset

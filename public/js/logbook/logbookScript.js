@@ -18,15 +18,15 @@ $(document).ready(function () {
         5: { label: 'Visitors',                        cls: 'bg-secondary text-light' }
     };
 
-    function logbookUrl() {
-        return AppRoutes.logbookShow + '?' + $('#logbookFilterForm').serialize();
-    }
+    var emptyMessage = 'Choose filters and click Search to load data';
 
+    // Filters of the last search; the PDF preview uses these so it matches the table
+    var lastQuery = null;
+
+    // Starts empty: nothing is fetched until the user searches
     var dataTable = $('#logbookTable').DataTable({
-        ajax: {
-            url: logbookUrl(),
-            type: 'GET'
-        },
+        data: [],
+        language: { emptyTable: emptyMessage },
         destroy: true,
         info: true,
         responsive: true,
@@ -77,15 +77,50 @@ $(document).ready(function () {
         ]
     });
 
+    function setEmptyMessage(text) {
+        dataTable.settings()[0].oLanguage.sEmptyTable = text;
+    }
+
+    function clearTable(message) {
+        setEmptyMessage(message);
+        dataTable.clear().draw();
+    }
+
+    var $searchBtn = $('#logbookFilterForm [type="submit"]');
+    var $pdfBtn = $('#logbookPdfBtn');
+
     $('#logbookFilterForm').on('submit', function (e) {
         e.preventDefault();
-        dataTable.ajax.url(logbookUrl()).load();
+
+        var query = $(this).serialize();
+        $searchBtn.prop('disabled', true);
+        clearTable('Loading...');
+
+        $.getJSON(AppRoutes.logbookShow + '?' + query)
+            .done(function (response) {
+                lastQuery = query;
+                setEmptyMessage('No records found');
+                dataTable.clear().rows.add(response.data || []).draw();
+                $pdfBtn.prop('disabled', false).removeAttr('title');
+            })
+            .fail(function () {
+                clearTable('Failed to load data. Please try again.');
+                if (window.toastr) {
+                    toastr.error('Failed to load logbook data.');
+                }
+            })
+            .always(function () {
+                $searchBtn.prop('disabled', false);
+            });
     });
 
-    // PDF preview uses the same filters as the table
-    $('#logbookPdfBtn').on('click', function () {
+    // PDF preview uses the filters of the last search, so it matches the table
+    $pdfBtn.on('click', function () {
+        if (lastQuery === null) {
+            return;
+        }
         $('#logbookPdfLoading').show();
-        $('#logbookPdfIframe').attr('src', AppRoutes.logbookPdf + '?' + $('#logbookFilterForm').serialize());
+        $('#logbookPdfIframe').attr('src', AppRoutes.logbookPdf + '?' + lastQuery);
         $('#logbookPdfModal').modal('show');
     });
 
@@ -101,6 +136,8 @@ $(document).ready(function () {
 
     $('#logbookFilterReset').on('click', function () {
         $('#logbookFilterForm')[0].reset();
-        dataTable.ajax.url(logbookUrl()).load();
+        lastQuery = null;
+        $pdfBtn.prop('disabled', true).attr('title', 'Search first to preview the PDF');
+        clearTable(emptyMessage);
     });
 });
