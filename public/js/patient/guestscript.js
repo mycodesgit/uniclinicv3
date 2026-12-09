@@ -3,6 +3,38 @@
         "progressBar": true,
         "positionClass": "toast-top-right"
     };
+    // Age in whole years from a Y-m-d birthdate; null when there is no valid date.
+    // Display only: age is never stored, it is worked out from birthdate each time.
+    function calculateAge(birthdate) {
+        if (!birthdate) {
+            return null;
+        }
+        var parts = String(birthdate).substring(0, 10).split('-');
+        if (parts.length !== 3) {
+            return null;
+        }
+        var birth = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+        if (isNaN(birth.getTime())) {
+            return null;
+        }
+        var today = new Date();
+        var age = today.getFullYear() - birth.getFullYear();
+        var m = today.getMonth() - birth.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+            age--;
+        }
+        return age >= 0 ? age : null;
+    }
+
+    function updateAgeField(input) {
+        var age = calculateAge($(input).val());
+        $($(input).data('age-target')).val(age === null ? '' : age);
+    }
+
+    $(document).on('input.page change.page', '.js-guest-birthdate', function() {
+        updateAgeField(this);
+    });
+
     $(document).ready(function() {
         $('#guestpatientform').submit(function(event) {
             event.preventDefault();
@@ -18,6 +50,7 @@
                         console.log(response);
                         $(document).trigger('guestAdded');
                         $('#guestpatientform')[0].reset();
+                        $('#guestAge').val('');
                         $('#centermodalAddNewGuestPatient').modal('hide');
                     } else {
                         toastr.error(response.message);
@@ -74,6 +107,16 @@
                     }
                 },
                 {data: 'gender'},
+                {
+                    data: 'birthdate',
+                    render: function(data, type) {
+                        var age = calculateAge(data);
+                        if (type === 'sort' || type === 'type') {
+                            return age === null ? -1 : age;
+                        }
+                        return age === null ? 'N/A' : age;
+                    }
+                },
                 {data: 'civil_status'},
                 {data: 'patient_type', defaultContent: ''},
                 {data: 'address'},
@@ -116,6 +159,9 @@
             $('#editGuestFname').val(guest.fname);
             $('#editGuestMname').val(guest.mname);
             $('#editGuestExt').val(guest.ext || '');
+            // <input type="date"> needs Y-m-d; drop any time part
+            $('#editGuestBirthdate').val(guest.birthdate ? String(guest.birthdate).substring(0, 10) : '');
+            updateAgeField($('#editGuestBirthdate')[0]);
             $('#editGuestGender').val(guest.gender);
             $('#editGuestCivilStatus').val(guest.civil_status);
             $('#editGuestPatientType').val(guest.patient_type);

@@ -123,6 +123,7 @@ class PatientsController extends Controller
                 'gender' => 'required',
                 'civil_status' => 'required',
                 'patient_type' => 'required|in:Pakyaw,Guest,Civilian',
+                'birthdate' => 'nullable|date|before_or_equal:today',
             ]);
 
             $lname = $request->input('lname');
@@ -153,6 +154,7 @@ class PatientsController extends Controller
                     'fname' => $fname,
                     'mname' => $mname,
                     'ext' => $request->input('ext'),
+                    'birthdate' => $request->input('birthdate') ?: null,
                     'gender' => $request->input('gender'),
                     'civil_status' => $request->input('civil_status'),
                     'patient_type' => $request->input('patient_type'),
@@ -183,6 +185,7 @@ class PatientsController extends Controller
             'fname' => 'required|string|max:255',
             'mname' => 'nullable|string|max:255',
             'ext' => 'nullable|string|max:255',
+            'birthdate' => 'nullable|date|before_or_equal:today',
             'gender' => 'required|in:Male,Female',
             'civil_status' => 'required|in:Single,Married,Widowed,Separated',
             'patient_type' => 'required|in:Pakyaw,Guest,Civilian',

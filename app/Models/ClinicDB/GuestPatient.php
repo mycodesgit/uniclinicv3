@@ -17,6 +17,7 @@ class GuestPatient extends Model
         'fname',
         'mname',
         'ext',
+        'birthdate',
         'gender',
         'civil_status',
         'patient_type',

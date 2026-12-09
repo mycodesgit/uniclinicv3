@@ -150,9 +150,10 @@
                                                         <th>Patient ID</th>
                                                         <th>Name</th>
                                                         <th>Gender</th>
+                                                        <th>Age</th>
                                                         <th>Civil Status</th>
-                                                        <th>Patient Type</th>
-                                                        <th>Date Added</th>
+                                                        <th>Patient</th>
+                                                        <th width="30%">Address</th>
                                                         <th class="text-center" width="7%">Action</th>
                                                     </tr>
                                                 </thead>
@@ -250,8 +251,24 @@
                                 </div>
                             </div>
 
+                            <!-- Birthdate -->
+                            <div class="col-md-4">
+                                <div class="mb-0">
+                                    <label class="form-label mb-1 text-dark fs-14 fw-medium">Birthdate</label>
+                                    <input type="date" name="birthdate" id="birthdate" class="form-control form-control-sm rounded js-guest-birthdate" data-age-target="#guestAge" max="{{ now()->format('Y-m-d') }}">
+                                </div>
+                            </div>
+
+                            <!-- Age: display only, calculated from birthdate (no name, so it is never submitted) -->
+                            <div class="col-md-2">
+                                <div class="mb-0">
+                                    <label class="form-label mb-1 text-dark fs-14 fw-medium">Age</label>
+                                    <input type="text" id="guestAge" class="form-control form-control-sm rounded bg-light" readonly tabindex="-1">
+                                </div>
+                            </div>
+
                             <!-- Patient Type -->
-                            <div class="col-md-12">
+                            <div class="col-md-6">
                                 <div class="mb-0">
                                     <label class="form-label mb-1 text-dark fs-14 fw-medium">Patient Type <span class="text-danger">*</span></label>
                                     <select name="patient_type" id="patient_type" class="form-control form-control-sm rounded" required>
@@ -404,7 +421,16 @@
                                     <option value="Separated">Separated</option>
                                 </select>
                             </div>
-                            <div class="col-md-12">
+                            <div class="col-md-4">
+                                <label class="form-label mb-1 text-dark fs-14 fw-medium">Birthdate</label>
+                                <input type="date" name="birthdate" id="editGuestBirthdate" class="form-control form-control-sm rounded js-guest-birthdate" data-age-target="#editGuestAge" max="{{ now()->format('Y-m-d') }}">
+                            </div>
+                            {{-- Age: display only, calculated from birthdate (no name, so it is never submitted) --}}
+                            <div class="col-md-2">
+                                <label class="form-label mb-1 text-dark fs-14 fw-medium">Age</label>
+                                <input type="text" id="editGuestAge" class="form-control form-control-sm rounded bg-light" readonly tabindex="-1">
+                            </div>
+                            <div class="col-md-6">
                                 <label class="form-label mb-1 text-dark fs-14 fw-medium">Patient Type <span class="text-danger">*</span></label>
                                 <select name="patient_type" id="editGuestPatientType" class="form-control form-control-sm rounded" required>
                                     <option value="">Select Patient Type</option>
