@@ -426,35 +426,26 @@
         toggleRemoveButton();
     });
 
-    onPageReady(() => {
-        // hide all first
-        document.getElementById('btn-consult').classList.add('d-none');
-        document.getElementById('btn-referral').classList.add('d-none');
-        document.getElementById('btn-extraction').classList.add('d-none');
+    // Null-safe: these buttons do not exist on every page that loads this script.
+    const tabButtonIds = ['btn-consult', 'btn-referral', 'btn-extraction'];
+    const showTabButton = (activeId) => {
+        tabButtonIds.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('d-none', id !== activeId);
+        });
+    };
 
+    onPageReady(() => {
         // show default (active tab)
-        document.getElementById('btn-consult').classList.remove('d-none');
+        showTabButton('btn-consult');
     });
 
     // listen to BUTTON tabs
     document.querySelectorAll('button[data-bs-toggle="pill"]').forEach(tab => {
         tab.addEventListener('shown.bs.tab', function (e) {
-
-            // hide all buttons
-            document.getElementById('btn-consult').classList.add('d-none');
-            document.getElementById('btn-referral').classList.add('d-none');
-            document.getElementById('btn-extraction').classList.add('d-none');
-
-            // get target correctly
             const target = e.target.getAttribute('data-bs-target');
-
-            if (target === '#pills-one') {
-                document.getElementById('btn-consult').classList.remove('d-none');
-            } else if (target === '#pills-two') {
-                document.getElementById('btn-referral').classList.remove('d-none');
-            } else if (target === '#pills-three') {
-                document.getElementById('btn-extraction').classList.remove('d-none');
-            }
+            const map = { '#pills-one': 'btn-consult', '#pills-two': 'btn-referral', '#pills-three': 'btn-extraction' };
+            showTabButton(map[target] || null);
         });
     });
 
